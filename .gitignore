@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/
+securepdf-bot.tar.gz
+
+# Runtime documents, credentials, databases and Mac metadata do not belong in Git.
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.pdf
+uploads/
+reports/
+.DS_Store
+._*

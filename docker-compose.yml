@@ -1,0 +1,33 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    mem_limit: 1g
+    pids_limit: 128
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      clamav:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      WEB_HOST: 127.0.0.1
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: 3310
+    volumes:
+      - securepdf-data:/data
+
+  clamav:
+    build: ./clamav
+    restart: unless-stopped
+    mem_limit: 2500m
+    pids_limit: 256
+    cpus: 1.0
+    volumes:
+      - clamav-data:/var/lib/clamav
+
+volumes:
+  securepdf-data:
+  clamav-data:

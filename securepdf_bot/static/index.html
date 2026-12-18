@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PDF Check | Yearn</title>
+  <link rel="icon" href="/static/yearn.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/vendor/lucide.min.js" defer></script>
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Yearn PDF Check home"><img src="/static/yearn.png" width="34" height="34" alt=""><strong>yearn</strong><span class="brand-divider"></span><span>PDF Check</span></a><a class="yearn-link" href="https://yearn.fi" rel="noreferrer">yearn.fi <i data-lucide="arrow-up-right"></i></a></header>
+  <main>
+    <section id="upload-view" class="upload-view" hidden>
+      <div class="eyebrow"><span class="dot"></span> DOCUMENT SECURITY</div>
+      <h1>Check a PDF.<br>Share with confidence.</h1>
+      <p class="intro">Scan for hidden risks before your next read.</p>
+      <form id="upload-form">
+        <div class="tabs" role="tablist" aria-label="PDF source"><button type="button" role="tab" aria-selected="true" aria-controls="file-panel" id="file-tab"><i data-lucide="file-up"></i> Upload a PDF</button><button type="button" role="tab" aria-selected="false" aria-controls="link-panel" id="link-tab"><i data-lucide="link"></i> Paste a link</button></div>
+        <div id="file-panel" role="tabpanel" aria-labelledby="file-tab"><label class="dropzone" id="upload-drop" for="upload-file"><span class="file-symbol"><i data-lucide="file-up"></i></span><strong id="chosen-name">Drop your PDF here</strong><span id="chosen-size">or click to choose a file</span><span class="file-limit">PDF only · Up to <span id="max-size">32 MB</span></span><input type="file" id="upload-file" accept=".pdf,application/pdf"></label></div>
+        <div id="link-panel" role="tabpanel" aria-labelledby="link-tab" hidden><label for="upload-url">Direct PDF link</label><input type="url" id="upload-url" placeholder="https://example.com/document.pdf" autocomplete="off"><p class="subtle">Use a public link that opens the PDF directly.</p></div>
+        <label class="consent"><input type="checkbox" id="retain" required><span>Keep a shared copy until I delete it. Anyone with the link can view the file and scan result.</span></label>
+        <button type="submit" class="primary" id="scan-button"><i data-lucide="scan-line"></i> Scan & create link <i data-lucide="arrow-right"></i></button>
+        <div id="upload-progress" hidden><progress id="progress" max="100" value="0"></progress><p id="progress-label" role="status">Uploading…</p></div>
+        <p id="upload-error" class="error" role="alert"></p>
+      </form>
+      <div class="trust-row"><span><i data-lucide="shield-check"></i> Local security scan</span><span><i data-lucide="fingerprint"></i> SHA-256 verification</span><span><i data-lucide="trash-2"></i> Delete anytime</span></div>
+      <p class="footnote">A scan helps identify known risks. It cannot guarantee a file is safe.</p>
+    </section>
+
+    <section id="report-view" class="report-view" hidden>
+      <div class="report-top"><a href="/" class="back-link"><i data-lucide="arrow-left"></i> Scan another PDF</a><button class="secondary" id="share-button"><i data-lucide="copy"></i> Copy share link</button></div>
+      <section class="scan-header" id="scan-header" aria-live="polite">
+        <div class="status-icon" id="status-icon"><i data-lucide="loader-circle"></i></div>
+        <div class="scan-heading"><div class="eyebrow" id="status-label">PDF SECURITY SCAN</div><h1 id="scan-title">Loading scan…</h1><p id="scan-description">Retrieving the scan result.</p></div>
+        <div class="scan-stamp"><span>SCANNED</span><strong id="scan-date">—</strong></div>
+      </section>
+      <div class="document-meta"><div class="document-name"><i data-lucide="file-text"></i><strong id="report-name">PDF file</strong><span id="report-size"></span></div><button class="text-button" id="details-toggle" aria-expanded="false"><i data-lucide="list-checks"></i> Scan details <i data-lucide="chevron-down"></i></button></div>
+      <section id="scan-details" class="scan-details" hidden><dl><dt>SHA-256</dt><dd id="report-hash"></dd><dt>Engine</dt><dd id="report-engine"></dd></dl><div id="findings"></div><p class="subtle">A hash match confirms identical file contents. It does not guarantee safety.</p></section>
+      <div id="owner-tools" class="owner-tools" hidden><div><i data-lucide="key-round"></i><span>You own this upload. Save the private deletion link to manage it on another device.</span></div><button id="copy-delete" class="text-button">Copy deletion link</button><button id="delete-button" class="text-button danger"><i data-lucide="trash-2"></i> Delete PDF</button></div>
+      <section id="viewer" class="viewer" hidden aria-label="Embedded PDF viewer"><div class="viewer-toolbar"><span class="viewer-label"><i data-lucide="book-open"></i> PDF preview</span><div class="page-controls"><button id="previous-page" class="icon-button" aria-label="Previous page" title="Previous page"><i data-lucide="chevron-left"></i></button><span id="page-count">1 / 1</span><button id="next-page" class="icon-button" aria-label="Next page" title="Next page"><i data-lucide="chevron-right"></i></button></div><div class="zoom-controls"><button id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out"><i data-lucide="minus"></i></button><span id="zoom-label">100%</span><button id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in"><i data-lucide="plus"></i></button></div></div><div class="paper-area" id="paper-area"><canvas id="pdf-canvas" aria-label="PDF page"></canvas><p id="viewer-message" role="status">Loading preview…</p></div><p class="viewer-footnote">Preview only. PDF scripts, interactive forms, and clickable links are disabled.</p></section>
+      <div id="preview-unavailable" class="empty-preview" hidden><i data-lucide="file-lock-2"></i><p id="preview-reason"></p></div>
+      <section class="verify-section" id="verify-section" hidden><div><h2>Is it the same file?</h2><p class="subtle">Check another copy against this scan.</p></div><div class="verify-controls"><label class="secondary" id="verify-drop" for="verify-file"><i data-lucide="fingerprint"></i> Choose or drop PDF<input id="verify-file" type="file" accept=".pdf,application/pdf"></label><form id="verify-link-form"><input id="verify-url" type="url" aria-label="PDF link to verify" placeholder="Or paste a PDF link" required><button class="icon-button" type="submit" title="Check link hash" aria-label="Check link hash"><i data-lucide="arrow-right"></i></button></form></div><p id="verify-result" role="status"></p><p class="footnote">Files are checked on your device. Linked files are fetched and deleted after comparison.</p></section>
+      <p class="footnote report-footer">Shared copies stay available until the uploader deletes them. No scan can guarantee safety.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Yearn · PDF Check</span><span>Scan. Verify. Share.</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="delete-dialog"><h2>Delete this PDF?</h2><p>The file and scan report will be removed. The sharing link will stop working.</p><div class="dialog-actions"><button id="cancel-delete" class="secondary">Keep PDF</button><button id="confirm-delete" class="primary destructive">Delete permanently</button></div><p id="delete-error" class="error" role="alert"></p></dialog>
+</body>
+</html>
